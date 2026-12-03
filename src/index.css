@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #f0eee8;
+  --ink: #15171c;
+  --muted: #676c75;
+  --line: #e2dfd7;
+  --accent: #0b7a66;
+  --accent-hover: #09695a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1f2ec;
+  --bubble: #d9f4e7;
+  --bubble-ink: #0d1a15;
+  --warn: #8a5300;
+  --warn-soft: #fcf0d9;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1013;
+    --surface: #171a1f;
+    --surface-2: #1f232a;
+    --ink: #eceef1;
+    --muted: #9aa1ab;
+    --line: #2a2f37;
+    --accent: #3fd0b0;
+    --accent-hover: #5fdcc0;
+    --accent-ink: #052720;
+    --accent-soft: #11302a;
+    --bubble: #144d40;
+    --bubble-ink: #e9fbf5;
+    --warn: #f2b45a;
+    --warn-soft: #2d2414;
+    --danger: #ff8a7a;
+    --danger-soft: #3a1a17;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-bubble: var(--bubble);
+  --color-bubble-ink: var(--bubble-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  min-height: 100dvh;
+}
+
+textarea,
+input {
+  /* 16px يمنع آيفون من تكبير الصفحة عند التركيز على الحقل */
+  font-size: 16px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
